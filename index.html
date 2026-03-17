@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fundacion Dan Bilzerian - Ayudas Humanitarias. Recibe apoyo economico de nuestra fundacion.">
+  <meta name="author" content="Fundacion Dan Bilzerian">
+  <title>Fundacion Dan Bilzerian - Ayudas Humanitarias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================
+       FUNDACION DAN BILZERIAN
+       Estetica: Lujo oscuro — Negro, Rojo carmesi, Plata
+    ======================================== */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #0a0a0a;
+      color: #e8e0d8;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --rojo: #c0152a;
+      --rojo-oscuro: #8b0e1e;
+      --rojo-vivo: #e8192f;
+      --plata: #c8c8c8;
+      --plata-claro: #e8e8e8;
+      --negro: #0a0a0a;
+      --negro-medio: #141414;
+      --negro-suave: #1e1e1e;
+      --gris-oscuro: #2a2a2a;
+      --gris-texto: #888888;
+      --blanco: #ffffff;
+      --verde: #1a7f37;
+      --sombra: 0 4px 24px rgba(192,21,42,0.15);
+      --sombra-fuerte: 0 8px 48px rgba(192,21,42,0.25);
+      --radio: 8px;
+      --radio-grande: 16px;
+      --transicion: all 0.3s ease;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+    .section-header h2 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3rem;
+      color: var(--plata-claro);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      line-height: 1.1;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--gris-texto);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ===== AVISO BANNER ===== */
+    .aviso-rd-banner {
+      background: linear-gradient(135deg, #1a0508 0%, #2d0a10 100%);
+      color: #fff;
+      padding: 0;
+      position: relative;
+      z-index: 9999;
+      overflow: hidden;
+      border-bottom: 3px solid var(--rojo);
+    }
+    .aviso-rd-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px);
+      pointer-events: none;
+    }
+    .aviso-rd-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .aviso-rd-icon-wrap {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      background: rgba(192,21,42,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 2px solid rgba(192,21,42,0.5);
+      animation: pulseRD 2s infinite;
+    }
+    @keyframes pulseRD {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192,21,42,0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(192,21,42,0); }
+    }
+    .aviso-rd-content { flex: 1; min-width: 220px; }
+    .aviso-rd-titulo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rojo-vivo);
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .aviso-rd-titulo::before, .aviso-rd-titulo::after { content: '⚠'; font-size: 0.9em; }
+    .aviso-rd-texto { font-size: 0.9rem; line-height: 1.5; margin: 0; color: #ffcccc; }
+    .aviso-rd-texto strong { color: #ffffff; font-weight: 700; }
+    .aviso-rd-flag { flex-shrink: 0; text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.6); line-height: 1.3; }
+    .aviso-rd-flag span { display: block; font-size: 2.2rem; line-height: 1; margin-bottom: 2px; }
+    @media (max-width: 600px) {
+      .aviso-rd-inner { padding: 14px 16px; gap: 12px; }
+      .aviso-rd-flag { display: none; }
+    }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(8,8,8,0.97);
+      border-bottom: 2px solid var(--rojo);
+      transition: var(--transicion);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-circle {
+      width: 46px; height: 46px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--blanco);
+      border: 1px solid rgba(255,255,255,0.15);
+      flex-shrink: 0;
+    }
+    .logo-circle.small { width: 38px; height: 38px; font-size: 14px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--rojo);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .logo-name {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 18px;
+      color: var(--plata-claro);
+      letter-spacing: 2px;
+    }
+    #nav ul { display: flex; align-items: center; gap: 4px; }
+    #nav ul li a {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(200,200,200,0.8);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: var(--transicion);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    #nav ul li a:hover { color: var(--rojo-vivo); background: rgba(192,21,42,0.1); }
+    .btn-nav {
+      background: var(--rojo) !important;
+      color: var(--blanco) !important;
+      padding: 8px 20px !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+    }
+    .btn-nav:hover { background: var(--rojo-vivo) !important; }
+    .menu-toggle {
+      display: none;
+      background: none; border: none;
+      cursor: pointer; padding: 8px;
+      flex-direction: column; gap: 5px;
+    }
+    .menu-toggle span { display: block; width: 25px; height: 2px; background: var(--plata); transition: var(--transicion); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: flex-start; justify-content: center;
+      overflow: hidden;
+      padding: 90px 20px 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center center / cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(5,0,0,0.93) 0%, rgba(30,0,8,0.82) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 820px;
+    }
+    .hero-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--rojo-vivo);
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      display: block;
+    }
+    .hero-titulo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 6rem;
+      color: var(--blanco);
+      line-height: 0.95;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+    }
+    .hero-titulo span { color: var(--rojo-vivo); }
+    .hero-descripcion {
+      font-size: 1.15rem;
+      color: rgba(220,210,210,0.8);
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+    .hero-botones { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: var(--transicion);
+      border: 2px solid var(--rojo);
+    }
+    .btn-primary:hover {
+      background: var(--rojo-vivo);
+      border-color: var(--rojo-vivo);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(192,21,42,0.5);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--plata-claro);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: var(--transicion);
+      border: 2px solid rgba(200,200,200,0.4);
+    }
+    .btn-secondary:hover {
+      background: rgba(200,200,200,0.1);
+      border-color: var(--plata-claro);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2; color: var(--rojo-vivo); font-size: 24px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    @media (max-width: 768px) {
+      .hero-titulo { font-size: 3.5rem; }
+      .hero { padding: 140px 20px 80px; }
+    }
+    @media (max-width: 480px) {
+      .hero-titulo { font-size: 2.6rem; }
+      .hero-descripcion { font-size: 1rem; }
+      .hero { padding: 130px 20px 60px; }
+    }
+
+    /* ===== ESTADISTICAS ===== */
+    .estadisticas {
+      background: var(--negro-medio);
+      padding: 30px 20px;
+      border-bottom: 2px solid var(--rojo);
+    }
+    .stats-container {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: center; flex-wrap: wrap; gap: 10px;
+    }
+    .stat-item { display: flex; flex-direction: column; align-items: center; padding: 10px 30px; }
+    .stat-numero {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.4rem;
+      color: var(--rojo-vivo);
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+    .stat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      color: rgba(200,200,200,0.6);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+    .stat-divider { width: 1px; height: 40px; background: rgba(192,21,42,0.3); }
+
+    /* ===== AYUDAS ===== */
+    .ayudas { padding: 90px 20px; background: var(--negro); }
+    .ayudas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .ayuda-card {
+      background: var(--negro-suave);
+      border-radius: var(--radio);
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px solid var(--gris-oscuro);
+      border-top: 3px solid var(--rojo);
+      transition: var(--transicion);
+    }
+    .ayuda-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-fuerte);
+      border-color: var(--rojo);
+    }
+    .ayuda-icono { font-size: 2.6rem; margin-bottom: 16px; display: block; }
+    .ayuda-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      color: var(--plata-claro);
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .ayuda-card p { font-size: 0.88rem; color: var(--gris-texto); line-height: 1.65; }
+
+    /* ===== TABLA ===== */
+    .tabla-section { padding: 90px 20px; background: var(--negro-medio); }
+    .tabla-wrapper {
+      max-width: 860px; margin: 0 auto;
+      background: var(--negro-suave);
+      border-radius: var(--radio-grande);
+      overflow: hidden;
+      box-shadow: var(--sombra-fuerte);
+      border: 1px solid var(--rojo);
+    }
+    .tabla-top-banner {
+      background: linear-gradient(135deg, #1a0508 0%, #2d0a10 100%);
+      padding: 30px 40px;
+      display: flex; align-items: center; gap: 20px;
+      border-bottom: 2px solid var(--rojo);
+    }
+    .banner-logo {
+      width: 60px; height: 60px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 22px; color: var(--blanco);
+      border: 2px solid rgba(255,255,255,0.15);
+      flex-shrink: 0;
+    }
+    .banner-text { flex: 1; }
+    .banner-text h3 {
+      color: var(--plata-claro);
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.4rem; letter-spacing: 2px;
+    }
+    .banner-text p {
+      color: var(--rojo-vivo);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; margin-top: 4px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .banner-badge {
+      background: var(--verde);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 3px;
+      letter-spacing: 1px; white-space: nowrap;
+    }
+    .tabla-columnas { display: flex; align-items: stretch; }
+    .columna { flex: 1; }
+    .columna-header { padding: 24px 30px 18px; text-align: center; }
+    .izq-header { background: rgba(192,21,42,0.08); border-bottom: 1px solid rgba(192,21,42,0.2); }
+    .der-header { background: rgba(200,200,200,0.05); border-bottom: 1px solid rgba(200,200,200,0.1); }
+    .col-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+    .columna-header h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--plata-claro); margin-bottom: 4px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .columna-header p { font-size: 12px; color: var(--gris-texto); }
+    .columna-divisor {
+      width: 50px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--negro);
+    }
+    .divisor-linea { flex: 1; width: 1px; background: var(--gris-oscuro); }
+    .divisor-icon { font-size: 1.2rem; font-weight: 700; color: var(--rojo); padding: 8px 0; }
+    .columna-lista { padding: 10px 0; }
+    .lista-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 28px;
+      border-bottom: 1px solid rgba(42,42,42,0.8);
+      transition: var(--transicion);
+    }
+    .lista-item:last-child { border-bottom: none; }
+    .lista-item:hover { background: rgba(192,21,42,0.07); }
+    .lista-item.der { justify-content: flex-end; }
+    .lista-item.der:hover { background: rgba(200,200,200,0.05); }
+    .monto-badge {
+      width: 28px; height: 28px; border-radius: 4px;
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .monto-valor {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--plata-claro);
+    }
+    .impuesto-valor {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--plata);
+    }
+    .impuesto-badge {
+      width: 28px; height: 28px; border-radius: 4px;
+      background: var(--verde);
+      color: var(--blanco); font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tabla-nota {
+      background: rgba(192,21,42,0.08);
+      border-top: 1px solid rgba(192,21,42,0.2);
+      padding: 16px 28px;
+      font-size: 13px; color: #cc8888;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .tabla-nota span { font-size: 1rem; flex-shrink: 0; }
+
+    /* AVISO PAGO */
+    .tabla-aviso-pago {
+      background: linear-gradient(135deg, #150508, #1e0a0e);
+      border-top: 2px solid var(--rojo);
+      padding: 28px 32px;
+    }
+    .aviso-pago-header {
+      display: flex; align-items: center;
+      justify-content: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .aviso-pago-icon { font-size: 1.3rem; color: var(--rojo-vivo); }
+    .aviso-pago-header h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--plata-claro);
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+    .aviso-pago-texto {
+      font-size: 13px; color: #cc9999;
+      text-align: center; margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .aviso-pago-agencias {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 10px; margin-bottom: 22px;
+    }
+    .agencia-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(192,21,42,0.4);
+      border-radius: 8px;
+      padding: 14px 16px 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700;
+      color: var(--plata);
+      transition: var(--transicion);
+      min-width: 130px; text-align: center;
+    }
+    .agencia-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(192,21,42,0.3);
+      border-color: var(--rojo);
+    }
+    .agencia-logo { width: 110px; height: 36px; display: block; border-radius: 4px; flex-shrink: 0; }
+    .aviso-pago-alerta {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(192,21,42,0.12);
+      border: 1px solid rgba(192,21,42,0.3);
+      border-left: 4px solid var(--rojo-vivo);
+      border-radius: 8px; padding: 14px 18px;
+      font-size: 13px; color: #ffaaaa; line-height: 1.6;
+    }
+    .aviso-pago-alerta span { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ===== TESTIMONIOS ===== */
+    .testimonios { padding: 90px 20px; background: var(--negro); }
+    .testimonios .section-header h2 { color: var(--plata-claro); }
+    .testimonios .section-desc { color: var(--gris-texto); }
+    .testimonios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testimonio-card {
+      background: var(--negro-suave);
+      border: 1px solid var(--gris-oscuro);
+      border-radius: var(--radio);
+      padding: 28px 24px;
+      transition: var(--transicion);
+      position: relative;
+    }
+    .testimonio-card:hover {
+      background: rgba(30,30,30,0.9);
+      border-color: rgba(192,21,42,0.5);
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+    .testimonio-card.destacado {
+      border-color: var(--rojo);
+      background: rgba(192,21,42,0.06);
+    }
+    .test-stars { color: var(--rojo-vivo); font-size: 0.95rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .test-texto {
+      font-size: 0.88rem;
+      color: rgba(220,210,210,0.8);
+      line-height: 1.75; font-style: italic; margin-bottom: 20px;
+    }
+    .test-persona {
+      display: flex; align-items: center; gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gris-oscuro);
+    }
+    .test-persona img {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--rojo);
+      object-fit: cover; flex-shrink: 0;
+    }
+    .test-info { display: flex; flex-direction: column; gap: 2px; }
+    .test-info strong {
+      color: var(--plata-claro);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .test-info span { color: var(--gris-texto); font-size: 12px; }
+    .test-monto { color: var(--rojo-vivo) !important; font-weight: 700; font-size: 12px !important; }
+
+    /* ===== OPINIONES ===== */
+    .opiniones-seccion {
+      margin-top: 60px;
+      background: var(--negro-suave);
+      border: 1px solid var(--gris-oscuro);
+      border-radius: var(--radio-grande);
+      padding: 40px 36px;
+    }
+    .opiniones-header {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 30px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--gris-oscuro);
+    }
+    .opiniones-icon { font-size: 2.4rem; flex-shrink: 0; }
+    .opiniones-header h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem; color: var(--rojo-vivo);
+      font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+    .opiniones-header p { font-size: 13px; color: var(--gris-texto); }
+    .opinion-form {
+      background: rgba(0,0,0,0.35);
+      border-radius: var(--radio);
+      padding: 28px;
+      border: 1px solid var(--gris-oscuro);
+    }
+    .opinion-form-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 16px; }
+    .opinion-form .form-group label { color: rgba(200,200,200,0.8); }
+    .opinion-form .form-group input,
+    .opinion-form .form-group select,
+    .opinion-form .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
+      color: var(--blanco);
+    }
+    .opinion-form .form-group input:focus,
+    .opinion-form .form-group select:focus,
+    .opinion-form .form-group textarea:focus {
+      border-color: var(--rojo);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 0 0 3px rgba(192,21,42,0.2);
+    }
+    .opinion-form .form-group input::placeholder,
+    .opinion-form .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .opinion-form .form-group select option { background: #1e1e1e; color: var(--blanco); }
+    .opinion-form-footer {
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 4px;
+    }
+    .op-estrellas { display: flex; align-items: center; gap: 4px; }
+    .op-estrellas span { font-size: 13px; color: rgba(255,255,255,0.6); margin-right: 6px; }
+    .star-btn {
+      background: none; border: none;
+      font-size: 1.6rem;
+      color: rgba(255,255,255,0.2);
+      cursor: pointer; padding: 2px;
+      transition: var(--transicion); line-height: 1;
+    }
+    .star-btn:hover, .star-btn.activa { color: var(--rojo-vivo); transform: scale(1.2); }
+    .btn-opinion {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px; font-weight: 700;
+      padding: 12px 26px; border: none;
+      border-radius: 4px; cursor: pointer;
+      transition: var(--transicion);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .btn-opinion:hover { background: var(--rojo-vivo); transform: translateY(-2px); }
+    #comentariosPublicos { margin-top: 30px; }
+    .comentario-publico {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--gris-oscuro);
+      border-radius: var(--radio);
+      padding: 20px 22px; margin-bottom: 16px;
+      position: relative;
+      animation: fadeInUp 0.4s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .comentario-publico .test-stars { font-size: 0.85rem; letter-spacing: 1px; }
+    .comentario-publico .test-texto { font-size: 0.88rem; margin-bottom: 14px; }
+    .comentario-publico .test-persona {
+      display: flex; align-items: center; gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gris-oscuro);
+    }
+    .comentario-publico .avatar-iniciales {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      border: 2px solid rgba(192,21,42,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--blanco); flex-shrink: 0;
+    }
+    .btn-borrar-comentario {
+      position: absolute; top: 12px; right: 14px;
+      background: rgba(192,21,42,0.15);
+      border: 1px solid rgba(192,21,42,0.4);
+      color: #fc8181;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 4px;
+      cursor: pointer; transition: var(--transicion);
+      display: none;
+    }
+    .btn-borrar-comentario:hover { background: rgba(192,21,42,0.35); }
+    .admin-mode-activo .btn-borrar-comentario { display: inline-block; }
+    .comentario-fecha { font-size: 11px; color: rgba(200,200,200,0.3); margin-top: 2px; }
+
+    /* MODAL ADMIN */
+    .admin-modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 9998;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .admin-modal-box {
+      background: var(--negro-suave);
+      border: 2px solid var(--rojo);
+      border-radius: var(--radio);
+      padding: 36px 32px;
+      max-width: 380px; width: 100%; text-align: center;
+    }
+    .admin-modal-box h3 {
+      font-family: 'Bebas Neue', cursive;
+      color: var(--rojo-vivo);
+      font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .admin-modal-box p { color: var(--gris-texto); font-size: 13px; margin-bottom: 20px; }
+    .admin-input {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid var(--gris-oscuro);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      color: var(--blanco);
+      font-size: 15px; text-align: center;
+      letter-spacing: 3px; outline: none;
+      transition: var(--transicion); appearance: none;
+    }
+    .admin-input:focus { border-color: var(--rojo); }
+    .admin-modal-btns { display: flex; gap: 12px; margin-top: 20px; }
+    .btn-admin-cancel {
+      flex: 1; padding: 11px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(200,200,200,0.7);
+      border: 1px solid var(--gris-oscuro);
+      border-radius: 6px; font-size: 14px;
+      cursor: pointer; transition: var(--transicion);
+    }
+    .btn-admin-cancel:hover { background: rgba(255,255,255,0.1); }
+    .btn-admin-confirm {
+      flex: 1; padding: 11px;
+      background: var(--rojo);
+      color: var(--blanco); border: none;
+      border-radius: 6px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: var(--transicion);
+    }
+    .btn-admin-confirm:hover { background: var(--rojo-vivo); }
+
+    /* ===== FORMULARIO ===== */
+    .formulario-section { padding: 90px 20px; background: var(--negro-medio); }
+    .formulario-wrapper {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 40px; align-items: start;
+    }
+    .formulario-info {
+      background: linear-gradient(160deg, #150508, #1e0a0e);
+      border: 1px solid rgba(192,21,42,0.3);
+      border-radius: var(--radio);
+      padding: 40px 32px; color: var(--blanco);
+    }
+    .formulario-info h3 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem; color: var(--rojo-vivo);
+      letter-spacing: 2px; margin-bottom: 28px;
+    }
+    .paso { display: flex; gap: 16px; margin-bottom: 22px; }
+    .paso-num {
+      width: 36px; height: 36px; border-radius: 4px;
+      background: var(--rojo); color: var(--blanco);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .paso-texto strong {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px; color: var(--plata-claro);
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .paso-texto p { font-size: 13px; color: var(--gris-texto); line-height: 1.5; }
+    .formulario-whatsapp-info {
+      margin-top: 28px; padding: 16px;
+      background: rgba(37,211,102,0.08);
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: 6px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .formulario-whatsapp-info span { font-size: 1.6rem; }
+    .formulario-whatsapp-info p { font-size: 13px; color: rgba(200,200,200,0.75); }
+    .formulario-box {
+      background: var(--negro-suave);
+      border-radius: var(--radio);
+      padding: 44px 40px;
+      box-shadow: var(--sombra-fuerte);
+      border: 1px solid var(--gris-oscuro);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700;
+      color: var(--plata);
+      margin-bottom: 7px;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid var(--gris-oscuro);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--plata-claro);
+      background: rgba(255,255,255,0.04);
+      transition: var(--transicion); outline: none; appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rojo);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 3px rgba(192,21,42,0.15);
+    }
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error { border-color: var(--rojo-vivo); }
+    .error-msg { display: block; font-size: 12px; color: var(--rojo-vivo); margin-top: 5px; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(200,200,200,0.3); }
+    .form-group select option { background: #1e1e1e; color: var(--plata-claro); }
+    .btn-enviar {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 700;
+      border: none; border-radius: 6px;
+      cursor: pointer; transition: var(--transicion);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .btn-enviar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37,211,102,0.35);
+    }
+    .btn-enviar:active { transform: translateY(0); }
+    .form-nota { font-size: 11px; color: var(--gris-texto); text-align: center; margin-top: 12px; line-height: 1.5; }
+
+    /* ===== CONTACTO ===== */
+    .contacto-section { background: var(--rojo-oscuro); padding: 50px 20px; border-top: 2px solid var(--rojo-vivo); }
+    .contacto-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 20px; max-width: 900px;
+      margin: 0 auto; text-align: center;
+    }
+    .contacto-item { padding: 10px; }
+    .contacto-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+    .contacto-item h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700;
+      color: rgba(255,200,200,0.9);
+      margin-bottom: 4px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .contacto-item p { font-size: 14px; color: var(--blanco); font-weight: 600; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: #050505; padding: 60px 20px 0; color: var(--blanco); }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+      border-bottom: 1px solid var(--gris-oscuro);
+    }
+    .footer-brand p { font-size: 13px; color: var(--gris-texto); margin-top: 14px; line-height: 1.7; max-width: 320px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .footer-links h4, .footer-contacto h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px; font-weight: 700;
+      color: var(--rojo-vivo);
+      text-transform: uppercase;
+      letter-spacing: 3px; margin-bottom: 16px;
+    }
+    .footer-links ul li { margin-bottom: 8px; }
+    .footer-links ul li a { font-size: 13px; color: var(--gris-texto); transition: var(--transicion); }
+    .footer-links ul li a:hover { color: var(--rojo-vivo); }
+    .footer-whatsapp {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25d366; color: var(--blanco);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 6px;
+      transition: var(--transicion); margin-bottom: 10px;
+    }
+    .footer-whatsapp:hover { background: #128c7e; }
+    .footer-numero { font-size: 13px; color: var(--gris-texto); margin-top: 8px; }
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(200,200,200,0.3); }
+
+    /* ===== WHATSAPP FLOTANTE ===== */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px;
+      background: #25d366; color: var(--blanco);
+      border-radius: 50px; padding: 14px 22px 14px 18px;
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 999; transition: var(--transicion);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .whatsapp-float:hover {
+      background: #128c7e;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+    .wa-icon { font-size: 1.2rem; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .ayudas-grid { grid-template-columns: repeat(2,1fr); }
+      .testimonios-grid { grid-template-columns: repeat(2,1fr); }
+      .formulario-wrapper { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      #nav {
+        position: fixed; top: 72px; left: 0; width: 100%;
+        background: #0a0a0a; padding: 20px;
+        border-bottom: 2px solid var(--rojo); display: none;
+      }
+      #nav.open { display: block; }
+      #nav ul { flex-direction: column; gap: 4px; }
+      #nav ul li a { display: block; padding: 12px 16px; font-size: 15px; }
+      .menu-toggle { display: flex; }
+      .stats-container { display: grid; grid-template-columns: repeat(2,1fr); }
+      .stat-divider { display: none; }
+      .stat-item { padding: 14px 10px; }
+      .ayudas-grid { grid-template-columns: 1fr; }
+      .testimonios-grid { grid-template-columns: 1fr; }
+      .tabla-columnas { flex-direction: column; }
+      .columna-divisor { width: 100%; height: 40px; flex-direction: row; }
+      .tabla-top-banner { padding: 20px; flex-wrap: wrap; }
+      .formulario-box { padding: 28px 20px; }
+      .contacto-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .section-header h2 { font-size: 2.2rem; }
+      .opinion-form-row { grid-template-columns: 1fr; }
+      .opiniones-seccion { padding: 24px 18px; }
+      .opiniones-header { flex-direction: column; text-align: center; gap: 10px; }
+      .opinion-form { padding: 18px; }
+      .opinion-form-footer { flex-direction: column; align-items: flex-start; }
+      .btn-opinion { width: 100%; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hero-titulo { font-size: 2.2rem; }
+      .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 13px; }
+      .contacto-grid { grid-template-columns: 1fr; }
+      .whatsapp-float .wa-text { display: none; }
+      .whatsapp-float { width: 56px; height: 56px; border-radius: 50%; justify-content: center; padding: 0; }
+      .wa-icon { font-size: 1.5rem; }
+      .section-header h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== AVISO REPÚBLICA DOMINICANA ===== -->
+  <div class="aviso-rd-banner" role="alert">
+    <div class="aviso-rd-inner">
+      <div class="aviso-rd-icon-wrap">🚫</div>
+      <div class="aviso-rd-content">
+        <p class="aviso-rd-titulo">Aviso Importante — Restriccion de Pais</p>
+        <p class="aviso-rd-texto">
+          Las ayudas humanitarias de la Fundacion Dan Bilzerian
+          <strong>NO aplican para residentes de la Republica Dominicana.</strong>
+          Si usted se encuentra en territorio dominicano, lamentablemente no puede participar en este programa.
+          Disculpe los inconvenientes.
+        </p>
+      </div>
+      <div class="aviso-rd-flag">
+        <span>🇩🇴</span>
+        No disponible
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="logo-circle">DB</div>
+        <div class="logo-text">
+          <span class="logo-title">Fundacion</span>
+          <span class="logo-name">DAN BILZERIAN</span>
+        </div>
+      </div>
+      <nav id="nav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#ayudas">Ayudas</a></li>
+          <li><a href="#tabla">Tabla</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#solicitar">Solicitar</a></li>
+          <li><a href="#solicitar" class="btn-nav">Aplicar Ahora</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">◆ Programa Oficial de Ayuda 2026 ◆</span>
+      <h1 class="hero-titulo">FUNDACION<br><span>DAN BILZERIAN</span></h1>
+      <p class="hero-descripcion">
+        Comprometidos con brindar ayuda humanitaria a quienes mas lo necesitan.<br>
+        Juntos construimos un mundo mas justo y solidario.
+      </p>
+      <div class="hero-botones">
+        <a href="#tabla" class="btn-primary">Ver Tabla de Ayudas</a>
+        <a href="#solicitar" class="btn-secondary">Solicitar Ahora</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>&#8595;</span></div>
+  </section>
+
+  <!-- ===== ESTADISTICAS ===== -->
+  <section class="estadisticas">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-numero">+12,000</span>
+        <span class="stat-label">Familias Beneficiadas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-numero">47</span>
+        <span class="stat-label">Paises con Presencia</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-numero">$2.5M+</span>
+        <span class="stat-label">Ayudas Otorgadas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-numero">15</span>
+        <span class="stat-label">Anos de Servicio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUE OFRECEMOS ===== -->
+  <section id="ayudas" class="ayudas">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Nuestros Servicios</p>
+        <h2>¿Que Ofrecemos?</h2>
+        <p class="section-desc">La Fundacion Dan Bilzerian ofrece ayudas economicas directas a personas y familias en situacion de vulnerabilidad a nivel mundial.</p>
+      </div>
+      <div class="ayudas-grid">
+        <div class="ayuda-card">
+          <div class="ayuda-icono">&#128176;</div>
+          <h3>Ayuda Economica Directa</h3>
+          <p>Transferencias directas de dinero para cubrir necesidades basicas urgentes como alimentacion, vivienda y salud.</p>
+        </div>
+        <div class="ayuda-card">
+          <div class="ayuda-icono">&#127979;</div>
+          <h3>Apoyo Educativo</h3>
+          <p>Becas y fondos para garantizar el acceso a la educacion de ninos y jovenes en situacion de pobreza.</p>
+        </div>
+        <div class="ayuda-card">
+          <div class="ayuda-icono">&#127973;</div>
+          <h3>Asistencia Medica</h3>
+          <p>Apoyo economico para acceder a atencion medica, medicamentos y tratamientos esenciales.</p>
+        </div>
+        <div class="ayuda-card">
+          <div class="ayuda-icono">&#128736;</div>
+          <h3>Emergencias Humanitarias</h3>
+          <p>Respuesta rapida ante desastres naturales y emergencias que afectan a comunidades vulnerables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TABLA DE BENEFICIOS ===== -->
+  <section id="tabla" class="tabla-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Programa Oficial</p>
+        <h2>Tabla de Beneficios</h2>
+        <p class="section-desc">Conoce los montos de ayuda disponibles y los impuestos de gestion correspondientes. Proceso 100% transparente y verificado.</p>
+      </div>
+
+      <div class="tabla-wrapper">
+        <div class="tabla-top-banner">
+          <div class="banner-logo">DB</div>
+          <div class="banner-text">
+            <h3>FUNDACION DAN BILZERIAN</h3>
+            <p>Programa Oficial de Ayudas Humanitarias &bull; 2026</p>
+          </div>
+          <div class="banner-badge">&#10003; Verificado</div>
+        </div>
+
+        <div class="tabla-columnas">
+          <div class="columna izquierda">
+            <div class="columna-header izq-header">
+              <span class="col-icon">&#128176;</span>
+              <h3>Dinero a Recibir</h3>
+              <p>Monto de la ayuda humanitaria</p>
+            </div>
+            <ul class="columna-lista">
+              <li class="lista-item"><span class="monto-badge">01</span><span class="monto-valor">$5,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">02</span><span class="monto-valor">$10,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">03</span><span class="monto-valor">$20,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">04</span><span class="monto-valor">$30,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">05</span><span class="monto-valor">$40,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">06</span><span class="monto-valor">$50,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">07</span><span class="monto-valor">$60,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">08</span><span class="monto-valor">$70,000 dolares</span></li>
+              <li class="lista-item"><span class="monto-badge">09</span><span class="monto-valor">$80,000 dolares</span></li>
+            </ul>
+          </div>
+
+          <div class="columna-divisor">
+            <div class="divisor-linea"></div>
+            <div class="divisor-icon">=</div>
+            <div class="divisor-linea"></div>
+          </div>
+
+          <div class="columna derecha">
+            <div class="columna-header der-header">
+              <span class="col-icon">&#128203;</span>
+              <h3>Impuesto a Pagar</h3>
+              <p>Gestion administrativa unica</p>
+            </div>
+            <ul class="columna-lista">
+              <li class="lista-item der"><span class="impuesto-valor">200 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">300 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">400 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">500 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">600 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">700 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">800 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">900 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+              <li class="lista-item der"><span class="impuesto-valor">1,000 dolares</span><span class="impuesto-badge">&#10003;</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tabla-nota">
+          <span>&#9432;</span>
+          El impuesto es un pago unico de gestion administrativa. Una vez realizado, recibes tu ayuda en un plazo de 24 a 72 horas habiles.
+        </div>
+
+        <div class="tabla-aviso-pago">
+          <div class="aviso-pago-header">
+            <span class="aviso-pago-icon">&#9888;</span>
+            <h4>MENSAJE IMPORTANTE</h4>
+            <span class="aviso-pago-icon">&#9888;</span>
+          </div>
+          <p class="aviso-pago-texto">
+            Los impuestos de gestion se pagan <strong>unicamente</strong> a traves de agencias de envio de dinero autorizadas. Aceptamos las siguientes:
+          </p>
+          <div class="aviso-pago-agencias">
+            <div class="agencia-item">
+              <svg class="agencia-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="4" fill="#FFDD00"/>
+                <text x="60" y="16" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#1a1a1a" text-anchor="middle">WESTERN</text>
+                <text x="60" y="28" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#1a1a1a" text-anchor="middle">UNION</text>
+                <rect x="8" y="32" width="104" height="3" rx="1" fill="#000"/>
+              </svg>
+              <span>Western Union</span>
+            </div>
+            <div class="agencia-item">
+              <svg class="agencia-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="4" fill="#003087"/>
+                <circle cx="20" cy="20" r="12" fill="#e8c84c"/>
+                <text x="16" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="900" fill="#003087">C</text>
+                <text x="38" y="16" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#ffffff" text-anchor="start">CARIBE</text>
+                <text x="38" y="27" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#e8c84c" text-anchor="start">EXPRESS</text>
+              </svg>
+              <span>Caribe Express</span>
+            </div>
+            <div class="agencia-item">
+              <svg class="agencia-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="4" fill="#e2001a"/>
+                <text x="60" y="17" font-family="Arial,sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">MONEY</text>
+                <text x="60" y="30" font-family="Arial,sans-serif" font-size="8" font-weight="900" fill="#ffffff" text-anchor="middle">GRAM</text>
+              </svg>
+              <span>MoneyGram</span>
+            </div>
+            <div class="agencia-item">
+              <svg class="agencia-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="4" fill="#ff6600"/>
+                <text x="60" y="17" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">RIA</text>
+                <text x="60" y="30" font-family="Arial,sans-serif" font-size="7" font-weight="600" fill="#ffffff" text-anchor="middle">MONEY TRANSFER</text>
+              </svg>
+              <span>Ria Money Transfer</span>
+            </div>
+            <div class="agencia-item">
+              <svg class="agencia-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="4" fill="#1a2b6b"/>
+                <rect x="8" y="12" width="20" height="16" rx="3" fill="#4fd1c5"/>
+                <text x="75" y="25" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">Remitly</text>
+              </svg>
+              <span>Remitly</span>
+            </div>
+          </div>
+          <p class="aviso-pago-alerta">
+            <span>&#128274;</span>
+            <strong>IMPORTANTE:</strong> La Fundacion Dan Bilzerian <strong>NUNCA</strong> solicita pagos por criptomonedas, tarjetas de regalo ni transferencias bancarias directas. Si alguien te lo pide, reportalo de inmediato a nuestro WhatsApp oficial.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIOS ===== -->
+  <section id="testimonios" class="testimonios">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Historias Reales</p>
+        <h2>Lo Que Dicen Nuestros Beneficiarios</h2>
+        <p class="section-desc">Personas reales que recibieron su ayuda y cumplieron con su impuesto de gestion. Sus historias nos inspiran a seguir.</p>
+      </div>
+
+      <div class="testimonios-grid" id="testimoniosGrid">
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Recibi $20,000 dolares despues de pagar mis $400 de gestion. En menos de 48 horas el dinero estaba en mi cuenta. Gracias a la Fundacion pude salvar mi negocio y dar trabajo a mi familia. Son completamente legales y confiables."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Carlos Mendoza" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Carlos Mendoza</strong><span>Bogota, Colombia</span><span class="test-monto">Recibio: $20,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card destacado">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Yo era muy desconfiada al principio, pero una amiga me recomendo la fundacion. Solicite $30,000 dolares, pague los $500 de impuesto y en 3 dias tenia el dinero. Pude pagar la operacion de mi madre. Dios bendiga a Dan Bilzerian por esta obra."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Maria Lopez" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Maria Lopez</strong><span>Ciudad de Mexico, Mexico</span><span class="test-monto">Recibio: $30,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Solicite los $50,000 dolares porque tenia una deuda grande. Pague los $700 de gestion sin problemas. El proceso fue rapido, el equipo me guio en todo momento. Hoy estoy libre de deudas gracias a la Fundacion Dan Bilzerian."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="Juan Rodriguez" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Juan Rodriguez</strong><span>Lima, Peru</span><span class="test-monto">Recibio: $50,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Como madre soltera con 3 hijos, necesitaba ayuda urgente. Aplique por $10,000 dolares, pague $300 de impuesto y recibi el dinero rapido. Con eso pague el arriendo y la escuela de mis hijos. Esta fundacion es una bendicion del cielo."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="Ana Gutierrez" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Ana Gutierrez</strong><span>Santo Domingo, Rep. Dominicana</span><span class="test-monto">Recibio: $10,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Mi esposo perdio el trabajo y estabamos desesperados. Un vecino nos conto de la fundacion. Aplicamos por $40,000, pagamos $600 de gestion y recibimos el dinero en 2 dias. Ahora tenemos nuestro propio negocio. 100% recomendado."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face" alt="Sofia Vargas" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Sofia Vargas</strong><span>Buenos Aires, Argentina</span><span class="test-monto">Recibio: $40,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Estaba pasando por una crisis economica fuerte. Aplique por $5,000 dolares para empezar. Pague los $200 de impuesto y todo salio perfecto. El proceso es transparente, hay un equipo que te acompana en cada paso."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Pedro Castillo" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Pedro Castillo</strong><span>Caracas, Venezuela</span><span class="test-monto">Recibio: $5,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Nunca pense que una fundacion seria tan seria y responsable. Solicite $15,000 dolares, pague el impuesto correspondiente y en 2 dias el dinero llego a mi cuenta. Pude comprar los materiales para terminar mi casa."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=80&h=80&fit=crop&crop=face" alt="Luis Herrera" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Luis Herrera</strong><span>Medellin, Colombia</span><span class="test-monto">Recibio: $15,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card destacado">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Soy enfermera y mis ahorros no alcanzaban para pagar las deudas del hospital donde trabajo. La Fundacion Dan Bilzerian me ayudo con $25,000 dolares. Pague $400 de gestion y todo fue perfecto."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&fit=crop&crop=face" alt="Carmen Torres" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Carmen Torres</strong><span>Santiago, Chile</span><span class="test-monto">Recibio: $25,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Perdi todo en un incendio y no sabia a quien acudir. Un familiar me hablo de esta fundacion. Aplique por $30,000 dolares, pague los $500 de impuesto y en 72 horas tenia el dinero. Hoy tengo un nuevo hogar."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=80&h=80&fit=crop&crop=face" alt="Roberto Sanchez" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Roberto Sanchez</strong><span>Guayaquil, Ecuador</span><span class="test-monto">Recibio: $30,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Soy agricultor y la sequia destruyo mis cosechas. Gracias a la ayuda de $20,000 dolares de la fundacion pude recuperarme y sembrar de nuevo. Pague los $400 de gestion sin problema. Proceso honesto y transparente."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&h=80&fit=crop&crop=face" alt="Miguel Flores" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Miguel Flores</strong><span>Tegucigalpa, Honduras</span><span class="test-monto">Recibio: $20,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Mi hijo necesitaba una operacion urgente y no tenia el dinero. Aplique a la fundacion por $40,000 dolares. Pague $600 de impuesto y recibimos el dinero al dia siguiente. Mi hijo hoy esta sano."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop&crop=face" alt="Patricia Morales" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Patricia Morales</strong><span>Panama City, Panama</span><span class="test-monto">Recibio: $40,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card destacado">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Llevo 3 anos desempleado y con deudas. Encontre la fundacion en internet y aplique. Me sorprendio lo rapido y profesional que fue todo. Recibi $50,000 dolares despues de pagar $700 de gestion. Hoy tengo mi propio negocio de transporte."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face" alt="Ernesto Campos" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Ernesto Campos</strong><span>San Jose, Costa Rica</span><span class="test-monto">Recibio: $50,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Soy estudiante universitaria y queria montar una empresa. Aplique por $10,000 dolares y pague $300 de impuesto. Todo fue increiblemente facil. Hoy mi empresa lleva 6 meses funcionando. La fundacion cambio mi vida para siempre."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?w=80&h=80&fit=crop&crop=face" alt="Valeria Rios" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Valeria Rios</strong><span>Montevideo, Uruguay</span><span class="test-monto">Recibio: $10,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"Mi esposa y yo perdimos nuestros empleos el mismo mes. Fue una situacion muy dificil. Gracias a Dios encontramos la Fundacion Dan Bilzerian. Solicitamos $35,000, pagamos $500 de gestion y en 2 dias pudimos respirar de nuevo."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face" alt="Fernando Vega" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Fernando Vega</strong><span>Asuncion, Paraguay</span><span class="test-monto">Recibio: $35,000</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="test-texto">"No tenia trabajo y mis hijos pasaban necesidades. Aplique a la fundacion por $5,000 dolares. Pague los $200 de impuesto y en menos de 48 horas el dinero llego. Ahora tengo una pequeña tienda y mis hijos comen bien."</p>
+          <div class="test-persona">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&h=80&fit=crop&crop=face" alt="Luisa Mendez" width="60" height="60" loading="lazy">
+            <div class="test-info"><strong>Luisa Mendez</strong><span>La Paz, Bolivia</span><span class="test-monto">Recibio: $5,000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEJAR OPINION -->
+      <div class="opiniones-seccion">
+        <div class="opiniones-header">
+          <span class="opiniones-icon">&#128172;</span>
+          <div>
+            <h3>&#191;Ya recibiste tu ayuda? &#161;Comparte tu experiencia!</h3>
+            <p>Tu testimonio inspira a otras personas. Cuentanos como te ayudo la Fundacion Dan Bilzerian.</p>
+          </div>
+        </div>
+
+        <form id="opinionForm" class="opinion-form" novalidate>
+          <div class="opinion-form-row">
+            <div class="form-group">
+              <label for="op-nombre">Tu Nombre *</label>
+              <input type="text" id="op-nombre" placeholder="Ej: Maria Garcia" required>
+              <span class="error-msg" id="error-op-nombre"></span>
+            </div>
+            <div class="form-group">
+              <label for="op-ciudad">Ciudad y Pais *</label>
+              <input type="text" id="op-ciudad" placeholder="Ej: New York, Estados Unidos" required>
+              <span class="error-msg" id="error-op-ciudad"></span>
+            </div>
+            <div class="form-group">
+              <label for="op-monto">Monto que Recibiste *</label>
+              <select id="op-monto" required>
+                <option value="">-- Selecciona --</option>
+                <option value="$5,000">$5,000 dolares</option>
+                <option value="$10,000">$10,000 dolares</option>
+                <option value="$20,000">$20,000 dolares</option>
+                <option value="$30,000">$30,000 dolares</option>
+                <option value="$40,000">$40,000 dolares</option>
+                <option value="$50,000">$50,000 dolares</option>
+                <option value="$60,000">$60,000 dolares</option>
+                <option value="$70,000">$70,000 dolares</option>
+                <option value="$80,000">$80,000 dolares</option>
+              </select>
+              <span class="error-msg" id="error-op-monto"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="op-comentario">Tu Comentario *</label>
+            <textarea id="op-comentario" rows="3" placeholder="Cuentanos tu experiencia con la Fundacion..." required></textarea>
+            <span class="error-msg" id="error-op-comentario"></span>
+          </div>
+          <div class="opinion-form-footer">
+            <div class="op-estrellas" id="opEstrellas">
+              <span>Calificacion:</span>
+              <button type="button" class="star-btn" data-val="1">&#9733;</button>
+              <button type="button" class="star-btn" data-val="2">&#9733;</button>
+              <button type="button" class="star-btn" data-val="3">&#9733;</button>
+              <button type="button" class="star-btn" data-val="4">&#9733;</button>
+              <button type="button" class="star-btn" data-val="5">&#9733;</button>
+            </div>
+            <button type="submit" class="btn-opinion">&#128172; Publicar Comentario</button>
+          </div>
+          <span class="error-msg" id="error-op-stars"></span>
+        </form>
+        <div id="comentariosPublicos"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL ADMIN -->
+  <div id="adminModal" style="display:none;" class="admin-modal-overlay">
+    <div class="admin-modal-box">
+      <h3>&#128274; Panel de Administrador</h3>
+      <p>Ingresa la clave para eliminar comentarios</p>
+      <input type="password" id="adminClave" placeholder="Contrasena admin" class="admin-input">
+      <span class="error-msg" id="error-admin"></span>
+      <div class="admin-modal-btns">
+        <button id="adminCancelar" class="btn-admin-cancel">Cancelar</button>
+        <button id="adminConfirmar" class="btn-admin-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FORMULARIO DE SOLICITUD ===== -->
+  <section id="solicitar" class="formulario-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Aplicar Ahora</p>
+        <h2>Solicita Tu Ayuda</h2>
+        <p class="section-desc">Completa el formulario y te contactaremos por WhatsApp para guiarte en el proceso. Es rapido, seguro y confidencial.</p>
+      </div>
+
+      <div class="formulario-wrapper">
+        <div class="formulario-info">
+          <h3>¿Como Funciona?</h3>
+          <div class="paso">
+            <div class="paso-num">1</div>
+            <div class="paso-texto">
+              <strong>Completa el formulario</strong>
+              <p>Ingresa tus datos personales y selecciona el monto que deseas recibir.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="paso-num">2</div>
+            <div class="paso-texto">
+              <strong>Recibe confirmacion</strong>
+              <p>Te contactamos por WhatsApp para verificar tu solicitud y guiarte.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="paso-num">3</div>
+            <div class="paso-texto">
+              <strong>Paga el impuesto</strong>
+              <p>Realiza el pago unico de gestion segun el monto elegido.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="paso-num">4</div>
+            <div class="paso-texto">
+              <strong>Recibe tu ayuda</strong>
+              <p>En 24 a 72 horas el dinero llega a tu cuenta bancaria.</p>
+            </div>
+          </div>
+          <div class="formulario-whatsapp-info">
+            <span>&#128241;</span>
+            <p>Tu solicitud llegara directamente a nuestro WhatsApp oficial para ser procesada.</p>
+          </div>
+        </div>
+
+        <div class="formulario-box">
+          <form id="solicitudForm" novalidate>
+            <div class="form-group">
+              <label for="nombre">Nombre Completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: Maria Lopez" required>
+              <span class="error-msg" id="error-nombre"></span>
+            </div>
+            <div class="form-group">
+              <label for="apellido">Apellido *</label>
+              <input type="text" id="apellido" name="apellido" placeholder="Ej: Rodriguez" required>
+              <span class="error-msg" id="error-apellido"></span>
+            </div>
+            <div class="form-group">
+              <label for="ciudad">Ciudad y Pais *</label>
+              <input type="text" id="ciudad" name="ciudad" placeholder="Ej: New York, Estados Unidos" required>
+              <span class="error-msg" id="error-ciudad"></span>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Numero de Telefono (WhatsApp) *</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej: +1 895 453 4567" required>
+              <span class="error-msg" id="error-telefono"></span>
+            </div>
+            <div class="form-group">
+              <label for="monto">Monto de Ayuda que Desea *</label>
+              <select id="monto" name="monto" required>
+                <option value="">-- Seleccione un monto --</option>
+                <option value="$5,000 dolares (Impuesto: $200)">$5,000 dolares &rarr; Impuesto: $200</option>
+                <option value="$10,000 dolares (Impuesto: $300)">$10,000 dolares &rarr; Impuesto: $300</option>
+                <option value="$20,000 dolares (Impuesto: $400)">$20,000 dolares &rarr; Impuesto: $400</option>
+                <option value="$30,000 dolares (Impuesto: $500)">$30,000 dolares &rarr; Impuesto: $500</option>
+                <option value="$40,000 dolares (Impuesto: $600)">$40,000 dolares &rarr; Impuesto: $600</option>
+                <option value="$50,000 dolares (Impuesto: $700)">$50,000 dolares &rarr; Impuesto: $700</option>
+                <option value="$60,000 dolares (Impuesto: $800)">$60,000 dolares &rarr; Impuesto: $800</option>
+                <option value="$70,000 dolares (Impuesto: $900)">$70,000 dolares &rarr; Impuesto: $900</option>
+                <option value="$80,000 dolares (Impuesto: $1,000)">$80,000 dolares &rarr; Impuesto: $1,000</option>
+              </select>
+              <span class="error-msg" id="error-monto"></span>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje Adicional (Opcional)</label>
+              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuentanos brevemente por que necesitas la ayuda..."></textarea>
+            </div>
+            <button type="submit" class="btn-enviar" id="btnEnviar">
+              <span id="btnTexto">&#128232; Enviar Solicitud por WhatsApp</span>
+              <span id="btnLoading" style="display:none;">Enviando...</span>
+            </button>
+            <p class="form-nota">Al enviar, aceptas que tus datos sean usados unicamente para procesar tu solicitud de ayuda humanitaria.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto" class="contacto-section">
+    <div class="container">
+      <div class="contacto-grid">
+        <div class="contacto-item">
+          <span class="contacto-icon">&#128241;</span>
+          <h4>WhatsApp Oficial</h4>
+          <p>+1 843 703 4758</p>
+        </div>
+        <div class="contacto-item">
+          <span class="contacto-icon">&#127758;</span>
+          <h4>Presencia Mundial</h4>
+          <p>47 paises atendidos</p>
+        </div>
+        <div class="contacto-item">
+          <span class="contacto-icon">&#128336;</span>
+          <h4>Horario de Atencion</h4>
+          <p>Lunes a Sabado: 8am - 8pm</p>
+        </div>
+        <div class="contacto-item">
+          <span class="contacto-icon">&#9203;</span>
+          <h4>Respuesta</h4>
+          <p>En menos de 24 horas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-circle small">DB</div>
+            <div>
+              <span class="logo-title">Fundacion</span>
+              <span class="logo-name">DAN BILZERIAN</span>
+            </div>
+          </div>
+          <p>Comprometidos con la ayuda humanitaria y el bienestar de las personas mas vulnerables alrededor del mundo.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navegacion</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#ayudas">Nuestras Ayudas</a></li>
+            <li><a href="#tabla">Tabla de Beneficios</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#solicitar">Solicitar Ayuda</a></li>
+          </ul>
+        </div>
+        <div class="footer-contacto">
+          <h4>Contacto Directo</h4>
+          <a href="https://wa.me/18437034758" target="_blank" rel="noopener noreferrer" class="footer-whatsapp">
+            <span>&#128241;</span> Escribir por WhatsApp
+          </a>
+          <p class="footer-numero">+1 843 703 4758</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fundacion Dan Bilzerian. Todos los derechos reservados.</p>
+        <p>Programa Oficial de Ayudas Humanitarias</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTON FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/18437034758" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <span class="wa-icon">&#128172;</span>
+    <span class="wa-text">WhatsApp</span>
+  </a>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var WHATSAPP_NUMBER = '18437034758';
+
+    var menuToggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('nav');
+
+    if (menuToggle && nav) {
+      menuToggle.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('open');
+        if (isOpen) { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+        else { nav.classList.add('open'); menuToggle.setAttribute('aria-expanded','true'); }
+      });
+      var navLinks = nav.querySelectorAll('a');
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].addEventListener('click', function() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); });
+      }
+      document.addEventListener('click', function(e) {
+        if (!nav.contains(e.target) && !menuToggle.contains(e.target)) nav.classList.remove('open');
+      });
+    }
+
+    var header = document.getElementById('header');
+    if (header) {
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 60) { header.style.background='rgba(5,5,5,1)'; header.style.boxShadow='0 4px 20px rgba(0,0,0,0.5)'; }
+        else { header.style.background='rgba(8,8,8,0.97)'; header.style.boxShadow='none'; }
+      });
+    }
+
+    var anchorLinks = document.querySelectorAll('a[href^="#"]');
+    for (var j = 0; j < anchorLinks.length; j++) {
+      anchorLinks[j].addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        var target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          var headerHeight = header ? header.offsetHeight : 0;
+          var targetPos = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+          smoothScrollTo(targetPos, 700);
+        }
+      });
+    }
+
+    function smoothScrollTo(targetY, duration) {
+      var startY = window.pageYOffset, diff = targetY - startY, startTime = null;
+      function step(ct) {
+        if (!startTime) startTime = ct;
+        var elapsed = ct - startTime, progress = Math.min(elapsed/duration,1), ease = easeInOut(progress);
+        window.scrollTo(0, startY + diff * ease);
+        if (elapsed < duration) window.requestAnimationFrame(step);
+      }
+      if (window.requestAnimationFrame) window.requestAnimationFrame(step);
+      else window.scrollTo(0, targetY);
+    }
+    function easeInOut(t) { return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+    var statsAnimated = false;
+    function animateCounters() {
+      if (statsAnimated) return;
+      var statsSection = document.querySelector('.estadisticas');
+      if (!statsSection) return;
+      var rect = statsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        statsAnimated = true;
+        var nums = statsSection.querySelectorAll('.stat-numero');
+        var targets=[12000,47,2.5,15], prefixes=['+','','$',''], suffixes=[',000','','M+',''];
+        for (var k=0; k<nums.length; k++) {
+          (function(el,target,prefix,suffix){
+            var duration=1800, startTime=null;
+            function count(ct) {
+              if (!startTime) startTime=ct;
+              var elapsed=ct-startTime, progress=Math.min(elapsed/duration,1), ease=easeInOut(progress), current=target*ease;
+              el.textContent = target===2.5 ? prefix+current.toFixed(1)+suffix : prefix+Math.floor(current).toLocaleString()+suffix;
+              if (elapsed<duration) window.requestAnimationFrame(count);
+              else el.textContent = target===2.5 ? prefix+target.toFixed(1)+suffix : prefix+target.toLocaleString()+suffix;
+            }
+            if (window.requestAnimationFrame) window.requestAnimationFrame(count);
+          })(nums[k],targets[k],prefixes[k],suffixes[k]);
+        }
+      }
+    }
+    window.addEventListener('scroll', animateCounters); animateCounters();
+
+    var animatables = document.querySelectorAll('.ayuda-card, .testimonio-card, .paso');
+    for (var m=0; m<animatables.length; m++) {
+      animatables[m].style.opacity='0'; animatables[m].style.transform='translateY(24px)'; animatables[m].style.transition='opacity 0.5s ease, transform 0.5s ease';
+    }
+    function animateOnScroll() {
+      var cards = document.querySelectorAll('.ayuda-card, .testimonio-card, .paso');
+      for (var i=0; i<cards.length; i++) {
+        var rect=cards[i].getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) { cards[i].style.opacity='1'; cards[i].style.transform='translateY(0)'; }
+      }
+    }
+    window.addEventListener('scroll', animateOnScroll); animateOnScroll();
+
+    var heroBg = document.querySelector('.hero-bg');
+    if (heroBg) {
+      window.addEventListener('scroll', function() {
+        var scrollY=window.pageYOffset;
+        if (scrollY < window.innerHeight) heroBg.style.transform='translateY('+(scrollY*0.3)+'px)';
+      });
+    }
+
+    var sections = document.querySelectorAll('section[id]');
+    var navItems = document.querySelectorAll('#nav ul li a');
+    function updateActiveNav() {
+      var scrollPos=window.pageYOffset+100;
+      for (var i=0; i<sections.length; i++) {
+        var top=sections[i].offsetTop, bottom=top+sections[i].offsetHeight;
+        if (scrollPos>=top && scrollPos<bottom) {
+          for (var j=0; j<navItems.length; j++) navItems[j].style.color='';
+          var activeLink=document.querySelector('#nav ul li a[href="#'+sections[i].id+'"]');
+          if (activeLink && !activeLink.classList.contains('btn-nav')) activeLink.style.color='#e8192f';
+          break;
+        }
+      }
+    }
+    window.addEventListener('scroll', updateActiveNav); updateActiveNav();
+
+    function mostrarExito(msg) {
+      var existente=document.getElementById('msgExito');
+      if (existente) existente.parentNode.removeChild(existente);
+      var div=document.createElement('div');
+      div.id='msgExito';
+      div.style.cssText='position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#c0152a;color:#fff;padding:16px 30px;border-radius:6px;font-family:Rajdhani,sans-serif;font-size:14px;font-weight:700;z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,0.4);text-align:center;max-width:90%;line-height:1.5;letter-spacing:1px;';
+      div.innerHTML=msg||'&#10003; ¡Accion completada!';
+      document.body.appendChild(div);
+      setTimeout(function(){ if(div&&div.parentNode) div.parentNode.removeChild(div); },5000);
+    }
+
+    function showError(fieldId, msg) {
+      var field=document.getElementById(fieldId), errorEl=document.getElementById('error-'+fieldId);
+      if(field) field.classList.add('error');
+      if(errorEl) errorEl.textContent=msg;
+    }
+    function clearError(fieldId) {
+      var field=document.getElementById(fieldId), errorEl=document.getElementById('error-'+fieldId);
+      if(field) field.classList.remove('error');
+      if(errorEl) errorEl.textContent='';
+    }
+
+    var form=document.getElementById('solicitudForm');
+    var btnEnviar=document.getElementById('btnEnviar');
+    var btnTexto=document.getElementById('btnTexto');
+    var btnLoading=document.getElementById('btnLoading');
+
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var nombre=document.getElementById('nombre'), apellido=document.getElementById('apellido'),
+            ciudad=document.getElementById('ciudad'), telefono=document.getElementById('telefono'),
+            monto=document.getElementById('monto'), mensaje=document.getElementById('mensaje');
+        var valid=true;
+        clearError('nombre'); clearError('apellido'); clearError('ciudad'); clearError('telefono'); clearError('monto');
+        if (!nombre.value.trim()||nombre.value.trim().length<2) { showError('nombre','Por favor ingresa tu nombre completo.'); valid=false; }
+        if (!apellido.value.trim()||apellido.value.trim().length<2) { showError('apellido','Por favor ingresa tu apellido.'); valid=false; }
+        if (!ciudad.value.trim()||ciudad.value.trim().length<3) { showError('ciudad','Por favor ingresa tu ciudad y pais.'); valid=false; }
+        if (!telefono.value.trim().replace(/\s+/g,'')||telefono.value.trim().replace(/\s+/g,'').length<7) { showError('telefono','Por favor ingresa un numero de telefono valido.'); valid=false; }
+        if (!monto.value) { showError('monto','Por favor selecciona el monto de ayuda que deseas.'); valid=false; }
+        if (!valid) return;
+        btnTexto.style.display='none'; btnLoading.style.display='inline'; btnEnviar.disabled=true;
+        var mensajeWA='🌟 *NUEVA SOLICITUD - FUNDACION DAN BILZERIAN* 🌟\n\n━━━━━━━━━━━━━━━━━━━━━\n';
+        mensajeWA+='👤 *Nombre:* '+nombre.value.trim()+' '+apellido.value.trim()+'\n';
+        mensajeWA+='📍 *Ciudad:* '+ciudad.value.trim()+'\n';
+        mensajeWA+='📱 *Telefono:* '+telefono.value.trim()+'\n';
+        mensajeWA+='💰 *Monto Solicitado:* '+monto.value+'\n';
+        if (mensaje&&mensaje.value.trim()) mensajeWA+='📝 *Mensaje:* '+mensaje.value.trim()+'\n';
+        mensajeWA+='━━━━━━━━━━━━━━━━━━━━━\n✅ _Solicitud enviada desde la pagina web oficial._';
+        var urlWhatsApp='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(mensajeWA);
+        var linkWA=document.createElement('a'); linkWA.href=urlWhatsApp; linkWA.target='_blank'; linkWA.rel='noopener noreferrer';
+        document.body.appendChild(linkWA); linkWA.click(); document.body.removeChild(linkWA);
+        btnTexto.style.display='inline'; btnLoading.style.display='none'; btnEnviar.disabled=false;
+        form.reset();
+        mostrarExito('&#10003; ¡Solicitud enviada! Pronto te contactaremos por WhatsApp.');
+      });
+    }
+
+    var opinionForm=document.getElementById('opinionForm');
+    var comentariosContainer=document.getElementById('comentariosPublicos');
+    var starBtns=document.querySelectorAll('.star-btn');
+    var opinionRating=0;
+
+    for (var s=0; s<starBtns.length; s++) {
+      starBtns[s].addEventListener('mouseover', function() {
+        var val=parseInt(this.getAttribute('data-val'));
+        for (var x=0; x<starBtns.length; x++) starBtns[x].classList.toggle('activa', parseInt(starBtns[x].getAttribute('data-val'))<=val);
+      });
+      starBtns[s].addEventListener('mouseout', function() {
+        for (var x=0; x<starBtns.length; x++) starBtns[x].classList.toggle('activa', parseInt(starBtns[x].getAttribute('data-val'))<=opinionRating);
+      });
+      starBtns[s].addEventListener('click', function() {
+        opinionRating=parseInt(this.getAttribute('data-val'));
+        for (var x=0; x<starBtns.length; x++) starBtns[x].classList.toggle('activa', parseInt(starBtns[x].getAttribute('data-val'))<=opinionRating);
+        var errStars=document.getElementById('error-op-stars'); if(errStars) errStars.textContent='';
+      });
+    }
+
+    function getIniciales(nombre) {
+      var partes=nombre.trim().split(' ');
+      if(partes.length>=2) return (partes[0][0]+partes[1][0]).toUpperCase();
+      return partes[0].substring(0,2).toUpperCase();
+    }
+    function generarEstrellas(n) {
+      var html='';
+      for (var i=1; i<=5; i++) html+='<span style="color:'+(i<=n?'#e8192f':'rgba(255,255,255,0.15)')+'">&#9733;</span>';
+      return html;
+    }
+    function getFecha() {
+      var d=new Date(), meses=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+      return d.getDate()+' '+meses[d.getMonth()]+' '+d.getFullYear();
+    }
+    function crearTarjetaComentario(id, nombre, ciudad, monto, comentario, estrellas, fecha) {
+      var div=document.createElement('div');
+      div.className='comentario-publico'; div.setAttribute('data-id',id);
+      div.innerHTML='<div class="test-stars">'+generarEstrellas(estrellas)+'</div>'+
+        '<p class="test-texto">"'+comentario+'"</p>'+
+        '<div class="test-persona"><div class="avatar-iniciales">'+getIniciales(nombre)+'</div>'+
+        '<div class="test-info"><strong>'+nombre+'</strong><span>'+ciudad+'</span>'+
+        '<span class="test-monto">Recibio: '+monto+'</span><span class="comentario-fecha">Publicado el '+fecha+'</span></div></div>';
+      return div;
+    }
+
+    if (opinionForm) {
+      opinionForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var opNombre=document.getElementById('op-nombre'), opCiudad=document.getElementById('op-ciudad'),
+            opMonto=document.getElementById('op-monto'), opComentario=document.getElementById('op-comentario'),
+            errStars=document.getElementById('error-op-stars');
+        var valid2=true;
+        clearError('op-nombre'); clearError('op-ciudad'); clearError('op-monto'); clearError('op-comentario');
+        if(errStars) errStars.textContent='';
+        if(!opNombre.value.trim()||opNombre.value.trim().length<2) { showError('op-nombre','Escribe tu nombre.'); valid2=false; }
+        if(!opCiudad.value.trim()||opCiudad.value.trim().length<2) { showError('op-ciudad','Escribe tu ciudad.'); valid2=false; }
+        if(!opMonto.value) { showError('op-monto','Selecciona el monto.'); valid2=false; }
+        if(!opComentario.value.trim()||opComentario.value.trim().length<10) { showError('op-comentario','Escribe un comentario de al menos 10 caracteres.'); valid2=false; }
+        if(opinionRating===0) { if(errStars) errStars.textContent='Por favor selecciona una calificacion de estrellas.'; valid2=false; }
+        if(!valid2) return;
+        var nuevoId='com-'+Date.now();
+        var tarjeta=crearTarjetaComentario(nuevoId, opNombre.value.trim(), opCiudad.value.trim(), opMonto.value, opComentario.value.trim(), opinionRating, getFecha());
+        if(comentariosContainer.firstChild) comentariosContainer.insertBefore(tarjeta,comentariosContainer.firstChild);
+        else comentariosContainer.appendChild(tarjeta);
+        opinionForm.reset(); opinionRating=0;
+        for(var x=0; x<starBtns.length; x++) starBtns[x].classList.remove('activa');
+        setTimeout(function(){ tarjeta.scrollIntoView({behavior:'smooth',block:'center'}); },100);
+        mostrarExito('&#10003; ¡Tu comentario fue publicado!');
+      });
+    }
+
+    var adminModal=document.getElementById('adminModal');
+    var adminClave=document.getElementById('adminClave');
+    var adminCancelar=document.getElementById('adminCancelar');
+    var adminConfirmar=document.getElementById('adminConfirmar');
+    var ADMIN_PASS='admin123';
+
+    document.addEventListener('keydown', function(e) {
+      if(e.ctrlKey&&e.shiftKey&&(e.key==='D'||e.key==='d')) { e.preventDefault(); mostrarModalAdmin(); }
+      if(e.key==='Escape'&&adminModal&&adminModal.style.display!=='none') cerrarModalAdmin();
+    });
+    function mostrarModalAdmin() {
+      if(!adminModal) return;
+      adminModal.style.display='flex';
+      var errAdmin=document.getElementById('error-admin'); if(errAdmin) errAdmin.textContent='';
+      if(adminClave) { adminClave.value=''; setTimeout(function(){ adminClave.focus(); },100); }
+    }
+    function cerrarModalAdmin() { if(adminModal) adminModal.style.display='none'; }
+    if(adminCancelar) adminCancelar.addEventListener('click',cerrarModalAdmin);
+    if(adminConfirmar) adminConfirmar.addEventListener('click',verificarAdmin);
+    if(adminClave) {
+      adminClave.addEventListener('keydown',function(e){ if(e.key==='Enter') verificarAdmin(); });
+      adminClave.addEventListener('input',function(){ if(this.value===ADMIN_PASS) verificarAdmin(); });
+    }
+    if(adminModal) adminModal.addEventListener('click',function(e){ if(e.target===adminModal) cerrarModalAdmin(); });
+    function verificarAdmin() {
+      var errAdmin=document.getElementById('error-admin');
+      if(!adminClave||adminClave.value!==ADMIN_PASS) {
+        if(errAdmin) errAdmin.textContent='Contrasena incorrecta. Intenta de nuevo.';
+        if(adminClave) { adminClave.value=''; adminClave.focus(); }
+        return;
+      }
+      cerrarModalAdmin();
+      if(comentariosContainer) {
+        var todos=comentariosContainer.querySelectorAll('.comentario-publico');
+        for(var i=0; i<todos.length; i++) todos[i].parentNode.removeChild(todos[i]);
+      }
+      mostrarExito('&#10003; Todos los comentarios fueron eliminados.');
+    }
+
+  })();
+  </script>
+</body>
+</html>
